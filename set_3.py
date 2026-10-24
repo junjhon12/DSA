@@ -130,4 +130,45 @@ mario = Player("Mario", "Standard Kart M")
 luigi = Player("Luigi", "Super Blooper")
 race_one = [peach, mario, luigi]
 
-print_results(race_one)
+#print_results(race_one)
+
+'Problem 8: Get Rank'
+class Player:
+    def __init__(self, character, kart, opponent=None):
+        self.character = character
+        self.kart = kart
+        self.items = []
+        self.ahead = opponent
+        
+def print_inventory(self):
+     if not self.items:
+          print("Inventory empty")
+          return
+     counts = {}
+     for item in self.items:
+          counts[item] = counts.get(item, 0) + 1
+     inventory_str = ", ".join(f'{item}: {count}' for item, count in counts.items())
+     print(f"inventory: {inventory_str}")
+	
+	
+def print_results(race_results):
+     for i, player in enumerate(race_results, start=1):
+          print(f'{i}. {player.character}')
+          
+def get_rank(my_player):
+    rank = 1
+    current = my_player.ahead
+    while current is not None:
+        rank += 1
+        current = current.ahead
+    return rank
+
+peach = Player("Peach", "Daytripper")
+mario = Player("Mario", "Standard Kart M", peach)
+luigi = Player("Luigi", "Super Blooper", mario)
+
+#print(get_rank(luigi))
+#print(get_rank(peach))
+#print(get_rank(mario))
+
+''
